@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Панель</title>
+  <style>
+    body { font-family: sans-serif; background: #0f172a; color: #fff; padding: 20px; }
+    .box { max-width: 600px; margin: 0 auto; background: #1e293b; padding: 20px; border-radius: 10px; }
+    input { width: 100%; padding: 10px; margin: 5px 0 15px; border-radius: 5px; border: 1px solid #334155; background: #0f172a; color: #fff; box-sizing: border-box; }
+    button { width: 100%; padding: 12px; background: #38bdf8; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; }
+    .res { margin-top: 20px; padding: 10px; background: #0f172a; border: 1px solid #22c55e; display: none; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Создать фишинг-ссылку</h2>
+    <label>api_id</label><input id="apiId" placeholder="32113629">
+    <label>api_hash</label><input id="apiHash" placeholder="803aae...">
+    <label>Токен бота</label><input id="botToken" placeholder="123456:ABC...">
+    <label>Твой chat_id</label><input id="chatId" placeholder="123456789">
+    <label>Метка</label><input id="label" placeholder="telegram">
+    <button onclick="create()">Создать</button>
+    <div class="res" id="res">Ссылка: <br><a id="link" href="#" target="_blank" style="color:#38bdf8;"></a></div>
+  </div>
+  <script>
+    async function create() {
+      const data = {
+        apiId: document.getElementById('apiId').value,
+        apiHash: document.getElementById('apiHash').value,
+        botToken: document.getElementById('botToken').value,
+        chatId: document.getElementById('chatId').value,
+        label: document.getElementById('label').value
+      };
+      const r = await fetch('/api/campaigns', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      const j = await r.json();
+      if (j.ok) {
+        document.getElementById('res').style.display = 'block';
+        document.getElementById('link').href = j.url;
+        document.getElementById('link').innerText = j.url;
+      } else alert(j.error);
+    }
+  </script>
+</body>
+</html>
